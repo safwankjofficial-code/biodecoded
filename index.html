@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioDecoded — Simplifying Medical Technology & Clinical Careers</title>
+  <!-- Google Fonts: Plus Jakarta Sans for clean editorial headings, Inter for readable body, JetBrains Mono for technical specs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FBF9F4',
+              100: '#F4EFE6',
+              200: '#EAE2D3',
+              300: '#DDD2BE',
+            },
+            navy: {
+              950: '#091324',
+              900: '#0F1E36',
+              800: '#162845',
+              700: '#213961',
+              600: '#334E7B',
+            },
+            coral: {
+              400: '#FF8A7A',
+              500: '#F47C6A',
+              600: '#E06452',
+              100: '#FDECE9',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          boxShadow: {
+            'editorial': '0 10px 30px -10px rgba(15, 30, 54, 0.08)',
+            'card-hover': '0 20px 40px -15px rgba(15, 30, 54, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream-100 text-navy-900 font-sans antialiased selection:bg-coral-500 selection:text-white">
+
+  <!-- ==================== STICKY NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-cream-100/90 backdrop-blur-md border-b border-navy-900/10">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+      <!-- Brand Identity -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-navy-900 flex items-center justify-center text-cream-100 shadow-sm group-hover:bg-navy-800 transition-colors">
+          <svg class="w-5 h-5 text-coral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h4l3-7 4 14 3-7h6" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl tracking-tight text-navy-900 block leading-none">Bio<span class="text-coral-500">Decoded</span></span>
+        </div>
+      </a>
+
+      <!-- Desktop Links (Prioritizing Core Modules) -->
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-navy-800">
+        <a href="#devices" class="hover:text-coral-600 transition-colors">Inside the Device</a>
+        <a href="#careers" class="hover:text-coral-600 transition-colors">Career Compass</a>
+        <a href="#companies" class="hover:text-coral-600 transition-colors">Recruiter Radar</a>
+        <a href="#about" class="hover:text-coral-600 transition-colors">About</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <button onclick="openTopicModal()"
+                class="px-4 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-navy-950 font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+          Suggest a Topic
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation"
+                class="md:hidden p-2 rounded-xl border border-navy-900/15 text-navy-900 hover:bg-cream-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-navy-900/10 px-5 pt-2 pb-5 space-y-2">
+      <a href="#devices" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-navy-900 hover:bg-cream-200">Inside the Device</a>
+      <a href="#careers" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-navy-900 hover:bg-cream-200">Career Compass</a>
+      <a href="#companies" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-navy-900 hover:bg-cream-200">Recruiter Radar</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-navy-900 hover:bg-cream-200">About</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION (CENTERED & AIRY) ==================== -->
+  <section class="relative overflow-hidden py-20 sm:py-28 lg:py-32">
+    <!-- Subtle Biomedical Dot-Grid & Faint ECG Waveform Backdrop -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 select-none overflow-hidden">
+      <svg class="h-full w-full text-navy-900 opacity-[0.045]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="biomed-dot-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.15" fill="currentColor" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#biomed-dot-grid)" />
+      </svg>
+
+      <!-- Minimal Static ECG / Clinical Pulse Trace -->
+      <svg class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-40 text-navy-900 opacity-[0.055]" viewBox="0 0 1440 160" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 92 H340 L356 76 L372 92 H408 L420 106 L438 22 L456 134 L472 80 L488 92 H524 Q544 72 564 92 H920 L936 76 L952 92 H988 L1000 106 L1018 22 L1036 134 L1052 80 L1068 92 H1104 Q1124 72 1144 92 H1440"
+              stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+
+      <!-- Minimal Precision Calibration Crosshairs -->
+      <svg class="hidden sm:block absolute top-10 left-10 w-6 h-6 text-navy-900 opacity-[0.09]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12 2v20M2 12h20" />
+      </svg>
+      <svg class="hidden sm:block absolute bottom-10 right-10 w-6 h-6 text-navy-900 opacity-[0.09]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12 2v20M2 12h20" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center space-y-7">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-900 text-cream-100 text-xs font-mono tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-coral-500"></span>
+        <span>BIOMEDICAL INSTRUMENTATION &amp; CAREERS</span>
+      </div>
+
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] text-navy-900 leading-[1.12] tracking-tight">
+        Bridging Textbook Theory &amp; <span class="relative inline-block">
+          <span class="relative z-10">Real-World MedTech.</span>
+          <span class="absolute bottom-1.5 left-0 w-full h-3 bg-coral-500/30 -z-0 rounded"></span>
+        </span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-navy-700 leading-relaxed max-w-2xl mx-auto">
+        Visual, plain-English breakdowns of how clinical equipment works on the hospital floor—paired with clear roadmaps for non-coding biomedical careers.
+      </p>
+
+      <!-- Primary & Secondary CTAs -->
+      <div class="flex flex-wrap items-center justify-center gap-4 pt-3">
+        <a href="#devices" class="px-7 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 font-semibold text-sm transition-all shadow-editorial inline-flex items-center gap-2.5">
+          <span>Explore Device Breakdowns</span>
+          <svg class="w-4 h-4 text-coral-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+        <a href="#careers" class="px-7 py-3.5 rounded-xl bg-cream-50 hover:bg-cream-200 text-navy-900 border border-navy-900/15 font-semibold text-sm transition-all">
+          Career Compass
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRIORITY MODULE 1: INSIDE THE DEVICE ==================== -->
+  <section id="devices" class="relative py-24 bg-cream-50 border-y border-navy-900/10 overflow-hidden">
+    <!-- Ultra-Faint Engineering Calibration Grid -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 select-none">
+      <svg class="h-full w-full text-navy-900 opacity-[0.025]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="biomed-fine-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="currentColor" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#biomed-fine-grid)" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
+      
+      <!-- Section Header & Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-coral-600 font-semibold">01 // CLINICAL INSTRUMENTATION</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2">Inside the Device</h2>
+          <p class="text-sm sm:text-base text-navy-700 mt-2.5 max-w-xl leading-relaxed">
+            Select any medical equipment card to inspect its working principle, internal subsystems, and hospital Preventive Maintenance (PM) checks.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" id="device-filters">
+          <button onclick="filterDevices('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-cream-100 transition-all cursor-pointer">
+            All
+          </button>
+          <button onclick="filterDevices('monitoring')" data-filter="monitoring" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cream-200 text-navy-800 hover:bg-cream-300 transition-all cursor-pointer">
+            Monitoring
+          </button>
+          <button onclick="filterDevices('critical')" data-filter="critical" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cream-200 text-navy-800 hover:bg-cream-300 transition-all cursor-pointer">
+            Critical Care
+          </button>
+          <button onclick="filterDevices('diagnostics')" data-filter="diagnostics" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cream-200 text-navy-800 hover:bg-cream-300 transition-all cursor-pointer">
+            Diagnostics
+          </button>
+        </div>
+      </div>
+
+      <!-- Spacious 2-Column Device Grid -->
+      <div class="grid md:grid-cols-2 gap-8" id="device-grid">
+        <!-- Cards injected cleanly by JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PRIORITY MODULE 2: CAREER COMPASS ==================== -->
+  <section id="careers" class="py-24 bg-cream-100">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      
+      <div class="max-w-2xl mb-14">
+        <span class="font-mono text-xs uppercase tracking-widest text-coral-600 font-semibold">02 // NON-CODING MEDTECH PATHS</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2">Career Compass</h2>
+        <p class="text-sm sm:text-base text-navy-700 mt-2.5 leading-relaxed">
+          High-growth biomedical roles where clinical communication, equipment mastery, and management skills matter more than writing software.
+        </p>
+      </div>
+
+      <!-- Clean Split-View Role Explorer -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        
+        <!-- Left Role Selector List -->
+        <div class="lg:col-span-4 space-y-3" id="role-tabs">
+          <button onclick="selectRole('clinical_app')" data-role="clinical_app"
+                  class="role-tab w-full text-left p-5 rounded-2xl bg-navy-900 text-cream-100 border border-navy-900 shadow-sm transition-all cursor-pointer flex items-center justify-between">
+            <div>
+              <span class="font-mono text-[11px] text-coral-400 block mb-0.5">01</span>
+              <span class="font-display font-bold text-base">Clinical Application Specialist</span>
+            </div>
+            <span class="text-coral-400 text-lg">&rarr;</span>
+          </button>
+
+          <button onclick="selectRole('product_spec')" data-role="product_spec"
+                  class="role-tab w-full text-left p-5 rounded-2xl bg-cream-50 text-navy-900 border border-navy-900/15 hover:border-navy-900/40 transition-all cursor-pointer flex items-center justify-between">
+            <div>
+              <span class="font-mono text-[11px] text-navy-600 block mb-0.5">02</span>
+              <span class="font-display font-bold text-base">Product Specialist</span>
+            </div>
+            <span class="text-navy-400 text-lg">&rarr;</span>
+          </button>
+
+          <button onclick="selectRole('service_eng')" data-role="service_eng"
+                  class="role-tab w-full text-left p-5 rounded-2xl bg-cream-50 text-navy-900 border border-navy-900/15 hover:border-navy-900/40 transition-all cursor-pointer flex items-center justify-between">
+            <div>
+              <span class="font-mono text-[11px] text-navy-600 block mb-0.5">03</span>
+              <span class="font-display font-bold text-base">Biomedical Service Engineer</span>
+            </div>
+            <span class="text-navy-400 text-lg">&rarr;</span>
+          </button>
+
+          <button onclick="selectRole('med_bd')" data-role="med_bd"
+                  class="role-tab w-full text-left p-5 rounded-2xl bg-cream-50 text-navy-900 border border-navy-900/15 hover:border-navy-900/40 transition-all cursor-pointer flex items-center justify-between">
+            <div>
+              <span class="font-mono text-[11px] text-navy-600 block mb-0.5">04</span>
+              <span class="font-display font-bold text-base">Medical Device BD &amp; Sales</span>
+            </div>
+            <span class="text-navy-400 text-lg">&rarr;</span>
+          </button>
+        </div>
+
+        <!-- Right Role Detail Panel -->
+        <div class="lg:col-span-8 bg-cream-50 rounded-3xl p-7 sm:p-10 border border-navy-900/15 shadow-editorial" id="role-detail-panel">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STREAMLINED MEDTECH RECRUITER RADAR ==================== -->
+  <section id="companies" class="py-24 bg-navy-900 text-cream-100">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-coral-400 font-semibold">03 // PLACEMENT DIRECTORY</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-cream-50 mt-2">MedTech Recruiter Radar</h2>
+          <p class="text-sm sm:text-base text-cream-200/80 mt-2.5 max-w-lg leading-relaxed">
+            Top global and Indian MedTech organizations hiring biomedical graduates for clinical, product, and service roles.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="w-full md:w-72">
+          <label for="company-search" class="sr-only">Search companies or products</label>
+          <input type="text" id="company-search" oninput="filterCompanies()" placeholder="Filter by company or device..."
+                 class="w-full px-4 py-2.5 rounded-xl bg-navy-800 border border-cream-100/15 text-cream-50 placeholder-cream-200/50 text-sm focus:outline-none focus:border-coral-500" />
+        </div>
+      </div>
+
+      <!-- Clean, Well-Spaced Table -->
+      <div class="overflow-x-auto rounded-2xl border border-cream-100/15 bg-navy-800/40">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-cream-100/15 text-xs font-mono uppercase tracking-wider text-coral-400 bg-navy-950/50">
+              <th class="py-4 px-6">Company</th>
+              <th class="py-4 px-6">Primary Product Lines</th>
+              <th class="py-4 px-6">Fresher Entry Roles</th>
+            </tr>
+          </thead>
+          <tbody id="company-table-body" class="divide-y divide-cream-100/10 text-sm">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== MINIMAL ABOUT & COMMUNITY FOOTER ==================== -->
+  <footer id="about" class="py-20 bg-cream-100 border-t border-navy-900/10">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-12">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-12 border-b border-navy-900/10">
+        <div class="max-w-xl space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="font-display font-bold text-2xl text-navy-900">Bio<span class="text-coral-500">Decoded</span></span>
+            <span class="px-2.5 py-0.5 rounded-md bg-coral-100 text-coral-600 font-mono text-[11px] font-semibold">FOUNDER INITIATIVE</span>
+          </div>
+          <p class="text-sm sm:text-base text-navy-700 leading-relaxed">
+            Built by an Electronics &amp; Biomedical Engineering student to translate complex hospital instrumentation and MedTech career pathways into clear, practical knowledge for future biomedical engineers.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button onclick="openTopicModal()" class="px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
+            Suggest a Topic
+          </button>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cream-50 hover:bg-cream-200 text-navy-900 border border-navy-900/15 font-semibold text-xs sm:text-sm transition-colors">
+            <svg class="w-4 h-4 text-coral-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+            <span>@biodecoded</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-navy-600">
+        <p class="font-mono">&copy; 2026 BioDecoded. Founded for the Biomedical Engineering Community.</p>
+        <div class="flex items-center gap-6">
+          <a href="#devices" class="hover:text-coral-600 transition-colors">Inside the Device</a>
+          <a href="#careers" class="hover:text-coral-600 transition-colors">Career Compass</a>
+          <a href="#companies" class="hover:text-coral-600 transition-colors">Recruiter Radar</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: DEVICE FLOOR GUIDE ==================== -->
+  <div id="device-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+    <div class="bg-cream-50 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-navy-900/15 shadow-2xl">
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-navy-900 text-cream-100 px-6 py-5 flex items-center justify-between rounded-t-3xl">
+        <div>
+          <span id="modal-device-tag" class="font-mono text-[11px] uppercase tracking-wider text-coral-400 block">CATEGORY</span>
+          <h3 id="modal-device-title" class="font-display font-bold text-xl sm:text-2xl text-cream-50 mt-0.5">Device Name</h3>
+        </div>
+        <button onclick="closeDeviceModal()" aria-label="Close modal" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-coral-500 hover:text-navy-950 text-cream-100 flex items-center justify-center transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Block 1: Plain English Working Principle -->
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-coral-600 font-semibold mb-2">01 // How It Works (Plain English)</h4>
+          <p id="modal-device-principle" class="text-sm sm:text-base text-navy-800 leading-relaxed bg-cream-100 p-4 rounded-2xl border border-navy-900/10"></p>
+        </div>
+
+        <!-- Block 2: Core Hardware Subsystems -->
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-coral-600 font-semibold mb-2">02 // Key Internal Subsystems</h4>
+          <ul id="modal-device-subsystems" class="grid sm:grid-cols-2 gap-2.5 text-sm text-navy-900"></ul>
+        </div>
+
+        <!-- Block 3: Hospital Floor & PM Checks -->
+        <div class="bg-navy-900 text-cream-100 p-5 rounded-2xl">
+          <h4 class="font-mono text-xs uppercase tracking-wider text-coral-400 font-semibold mb-3">03 // Hospital Floor &amp; Calibration Checks</h4>
+          <ul id="modal-device-checks" class="space-y-2 text-xs sm:text-sm text-cream-100/90"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: SUGGEST A TOPIC ==================== -->
+  <div id="topic-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+    <div class="bg-cream-50 rounded-3xl max-w-md w-full border border-navy-900/15 shadow-2xl overflow-hidden">
+      <div class="bg-navy-900 text-cream-100 px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[11px] text-coral-400 uppercase">COMMUNITY INPUT</span>
+          <h3 class="font-display font-bold text-lg text-cream-50">Suggest a Device or Topic</h3>
+        </div>
+        <button onclick="closeTopicModal()" aria-label="Close topic modal" class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-coral-500 hover:text-navy-950 text-cream-100 flex items-center justify-center transition-colors cursor-pointer">
+          &times;
+        </button>
+      </div>
+
+      <form id="topic-form" onsubmit="handleTopicSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-navy-900 mb-1.5">Topic Category</label>
+          <select id="topic-category" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-navy-900/15 text-sm text-navy-900 focus:outline-none focus:border-coral-500">
+            <option value="Device Breakdown">Medical Device Breakdown</option>
+            <option value="Career Role">Non-Coding MedTech Career Role</option>
+            <option value="Internship Question">Hospital Internship / PM Doubt</option>
+            <option value="Collaboration">Join / Contribute to Team</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-navy-900 mb-1.5">What should we decode next?</label>
+          <textarea id="topic-text" rows="3" required placeholder="e.g., How an Anesthesia Workstation vaporizer works, or Clinical Application Specialist interview tips..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-navy-900/15 text-sm text-navy-900 focus:outline-none focus:border-coral-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-navy-900 mb-1.5">Your College / Year (Optional)</label>
+          <input type="text" id="topic-college" placeholder="e.g., 3rd Year BME, Kerala"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-navy-900/15 text-sm text-navy-900 focus:outline-none focus:border-coral-500" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-navy-950 font-semibold text-sm transition-colors cursor-pointer">
+          Submit Request
+        </button>
+
+        <div id="topic-success" class="hidden p-3 rounded-xl bg-navy-900 text-cream-100 text-xs text-center">
+          Thank you! Your topic has been logged for our upcoming visual series.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. DEVICE KNOWLEDGE BASE DATA
+    const devicesData = [
+      {
+        id: 'monitor',
+        category: 'monitoring',
+        tag: 'MONITORING',
+        title: 'Multiparameter Patient Monitor',
+        summary: 'Acquires, filters, and displays real-time ECG, SpO2, NIBP, and respiration waveforms in ICUs and wards.',
+        principle: 'A multiparameter monitor acts as several isolated diagnostic front-ends unified onto one display processor. Biopotentials (ECG) pass through high-CMRR instrumentation amplifiers and optical isolation barriers to protect the patient from microshock, while NIBP uses oscillometric pressure transducers to detect arterial wall vibrations during cuff deflation.',
+        subsystems: [
+          'Patient-Isolated ECG Front-End (High-CMRR ASIC)',
+          'Oscillometric NIBP Pump, Solenoid Valve & Pressure Sensor',
+          'Optical SpO2 Red/IR LED Driver & Photodiode Stage',
+          'Medical-Grade Isolated Power Supply (IEC 60601-1)'
+        ],
+        checks: [
+          'Verify ECG lead continuity & 1 mV calibration pulse accuracy using a patient simulator.',
+          'Run NIBP cuff leakage test (pressure drop must stay within manufacturer tolerance, typically < 6 mmHg/min).',
+          'Inspect power cord strain relief and perform Earth Leakage Current safety check.'
+        ]
+      },
+      {
+        id: 'spo2',
+        category: 'diagnostics',
+        tag: 'DIAGNOSTICS',
+        title: 'Pulse Oximeter (SpO2)',
+        summary: 'Non-invasively measures arterial oxygen saturation using dual-wavelength photoplethysmography (660 nm & 940 nm).',
+        principle: 'Oxyhemoglobin (HbO2) absorbs more infrared light (940 nm), whereas deoxyhemoglobin (Hb) absorbs more red light (660 nm). By pulsing both LEDs thousands of times per second and isolating the pulsatile arterial AC signal from static tissue DC absorption, the processor computes the R-ratio and maps it to an empirical calibration curve.',
+        subsystems: [
+          'Dual-Wavelength Red (660 nm) & IR (940 nm) Emitter Pair',
+          'Broadband PIN Photodiode & Transimpedance Amplifier',
+          'Ambient Light Cancellation & Synchronous Demodulator',
+          'DSP Algorithm for Perfusion Index (PI) & Artifact Rejection'
+        ],
+        checks: [
+          'Test sensor accuracy across 98%, 90%, and 80% saturation points using an optical SpO2 simulator.',
+          'Inspect finger clip spring tension and clean optical windows with isopropyl alcohol wipes.',
+          'Check cable flex near the connector for intermittent signal dropouts.'
+        ]
+      },
+      {
+        id: 'defib',
+        category: 'critical',
+        tag: 'CRITICAL CARE',
+        title: 'Biphasic Defibrillator',
+        summary: 'Delivers a controlled high-energy electrical shock to terminate life-threatening ventricular arrhythmias.',
+        principle: 'A step-up DC-DC converter charges a high-voltage energy storage capacitor (typically up to 200J–360J). During discharge, an H-bridge solid-state switching network reverses current polarity midway through the pulse—achieving effective myocardial depolarization at lower peak currents than older monophasic units.',
+        subsystems: [
+          'High-Voltage Step-Up Flyback Charging Circuit',
+          'Pulse-Rated Energy Storage Capacitor Bank',
+          'IGBT H-Bridge Waveform Switching Network',
+          'Transthoracic Impedance Sensing & ECG Sync Module'
+        ],
+        checks: [
+          'Perform daily shift test discharge (e.g., 30J or 200J) into the built-in test load and verify printed energy log.',
+          'Inspect paddle surfaces for pitting/gel residue and verify multi-function pad cable integrity.',
+          'Check backup battery hold capacity (critical during emergency patient transport).'
+        ]
+      },
+      {
+        id: 'ecg',
+        category: 'diagnostics',
+        tag: 'DIAGNOSTICS',
+        title: '12-Lead Resting ECG Machine',
+        summary: 'Captures surface cardiac biopotentials across 10 electrodes to diagnose ischemia, arrhythmias, and conduction blocks.',
+        principle: 'Tiny millivolt cardiac potentials (0.5–4 mV) are picked up by Ag/AgCl electrodes, buffered, and fed into Wilson Central Terminal resistor networks to form limb and precordial leads. Right-Leg Drive (RLD) active feedback cancels common-mode 50/60 Hz mains hum before 24-bit ADC digitization.',
+        subsystems: [
+          'Defibrillator-Protected Patient Cable & Input Stage',
+          'Right-Leg Drive (RLD) Common-Mode Cancellation Circuit',
+          '0.05 Hz – 150 Hz Diagnostic Bandpass & Notch Filtering',
+          'High-Resolution Thermal Array Printhead & Stepper Drive'
+        ],
+        checks: [
+          'Confirm paper speed accuracy (25 mm/s and 50 mm/s) and gain calibration (10 mm/mV).',
+          'Check thermal printhead for missing pixel lines and clean residual paper dust.',
+          'Verify lead-off detection alarm triggers properly when any electrode detaches.'
+        ]
+      }
+    ];
+
+    // 2. NON-CODING CAREER ROLES DATA
+    const rolesData = {
+      clinical_app: {
+        badge: 'HIGH DEMAND // HOSPITAL & OR INTERFACE',
+        title: 'Clinical Application Specialist',
+        summary: 'You are the clinical-technical bridge between a MedTech manufacturer and doctors, nurses, and surgeons. You train hospital teams on how to use advanced medical equipment safely and effectively during live procedures.',
+        dayToDay: [
+          'Conduct live product demonstrations and post-installation training for ICU, OT, or Cath Lab staff.',
+          'Support surgeons and clinicians during initial clinical cases using new diagnostic or surgical systems.',
+          'Translate physician clinical feedback back to R&D and product marketing teams.'
+        ],
+        skills: ['Clear Clinical Communication', 'Deep Equipment Workflow Knowledge', 'Composure in Hospital Environments', 'Presentation & Training'],
+        recruiters: 'GE HealthCare, Philips, Siemens Healthineers, Stryker, Mindray, Schiller',
+        interviewTip: 'Pick one hospital machine you saw during your internship and explain how you would train a new ICU nurse to use it in 3 simple steps.'
+      },
+      product_spec: {
+        badge: 'STRATEGY & GROWTH // TECH-COMMERCIAL',
+        title: 'Product Specialist (MedTech)',
+        summary: 'You own the technical positioning of a specific medical device portfolio (e.g., patient monitors, ventilators, or ultrasound). You help hospital buyers understand why your device outperforms competitors clinically and economically.',
+        dayToDay: [
+          'Prepare technical comparison matrices for hospital tenders and biomedical procurement committees.',
+          'Collaborate with sales managers on product launches, clinical workshops, and KOL (Key Opinion Leader) demos.',
+          'Track competitor specifications and regional hospital adoption trends.'
+        ],
+        skills: ['Competitive Product Analysis', 'Technical Storytelling', 'Hospital Procurement Basics', 'Cross-Team Coordination'],
+        recruiters: 'Medtronic, BPL Medical, Trivitron Healthcare, Draeger, Boston Scientific',
+        interviewTip: 'Show that you understand both the engineering spec (e.g., CMRR or battery backup) AND why a hospital administrator cares about it.'
+      },
+      service_eng: {
+        badge: 'CORE BIOMEDICAL // FIELD & HOSPITAL OPS',
+        title: 'Biomedical Service & Calibration Engineer',
+        summary: 'You ensure life-critical hospital equipment operates accurately, safely, and with minimal downtime—either inside a multi-specialty hospital biomedical department or as a field engineer for an OEM.',
+        dayToDay: [
+          'Execute scheduled Preventive Maintenance (PM), electrical safety testing, and calibration logs.',
+          'Troubleshoot hardware/sensor faults down to board or module level under tight ICU turnaround times.',
+          'Maintain NABH / ISO compliance documentation and AMC/CMC vendor records.'
+        ],
+        skills: ['Circuit & Block-Level Diagnostics', 'Calibration Analyzers', 'IEC 60601 Electrical Safety', 'Documentation Discipline'],
+        recruiters: 'Apollo Hospitals, Aster DM Healthcare, KIMS, GE HealthCare Field Service, Philips Service',
+        interviewTip: 'Be ready to walk through systematic troubleshooting: checking power, cables, and sensors before assuming mainboard failure.'
+      },
+      med_bd: {
+        badge: 'MANAGEMENT & LEADERSHIP // B2B MEDTECH',
+        title: 'Medical Device Sales & Business Development',
+        summary: 'A consultative B2B management role focused on building long-term partnerships with hospital directors, purchase heads, and clinicians to expand medical technology adoption across territories.',
+        dayToDay: [
+          'Identify new hospital expansion projects, clinics, and diagnostic centers requiring capital equipment.',
+          'Manage tender submissions, pricing negotiations, and post-sale customer satisfaction.',
+          'Forecast quarterly territory revenue and coordinate installation timelines with service teams.'
+        ],
+        skills: ['Relationship Building', 'Negotiation & Territory Planning', 'Commercial Acumen', 'Resilience & Ownership'],
+        recruiters: 'Stryker, Johnson & Johnson MedTech, Becton Dickinson (BD), Smith+Nephew, Meril Life',
+        interviewTip: 'Highlight leadership initiatives—like building a student platform or managing college events—to prove self-driven execution.'
+      }
+    };
+
+    // 3. MEDTECH COMPANY DIRECTORY DATA
+    const companiesData = [
+      {
+        name: 'GE HealthCare',
+        origin: 'Global • Strong India Presence',
+        products: 'Patient Monitors, Anesthesia, Ultrasound, CT/MRI, ECG',
+        roles: 'Clinical Application Specialist, Field Service Engineer, Commercial Trainee'
+      },
+      {
+        name: 'Philips Healthcare',
+        origin: 'Global',
+        products: 'IntelliVue Monitors, Defibrillators, Cath Labs, Diagnostic Imaging',
+        roles: 'Application Specialist, Service Engineer, Account Management'
+      },
+      {
+        name: 'Siemens Healthineers',
+        origin: 'Global',
+        products: 'Diagnostic Imaging (MRI/CT/X-Ray), Lab Diagnostics, Point-of-Care',
+        roles: 'Customer Service Engineer, Clinical Education Specialist'
+      },
+      {
+        name: 'Medtronic',
+        origin: 'Global',
+        products: 'Cardiac Pacemakers, Surgical Devices, Ventilators, Neuro',
+        roles: 'Therapy Specialist, Clinical Specialist, Technical Consultant'
+      },
+      {
+        name: 'Mindray Medical',
+        origin: 'Global',
+        products: 'Patient Monitoring, Life Support, Ultrasound, IVD',
+        roles: 'Product Specialist, Service Engineer, Channel Sales'
+      },
+      {
+        name: 'BPL Medical Technologies',
+        origin: 'India • South India HQ',
+        products: 'ECG Machines, Defibrillators, Patient Monitors, C-Arms',
+        roles: 'Sales & Application Engineer, Service Engineer, Product Executive'
+      },
+      {
+        name: 'Trivitron Healthcare',
+        origin: 'India • Chennai HQ',
+        products: 'Imaging, Newborn Screening, Critical Care, Diagnostics',
+        roles: 'Product Specialist, Business Development, Service Engineer'
+      },
+      {
+        name: 'Stryker',
+        origin: 'Global',
+        products: 'Orthopedics, Endoscopy, Emergency Care, Hospital Beds',
+        roles: 'Sales Representative, Clinical Specialist, Operations Associate'
+      }
+    ];
+
+    // RENDER DEVICE CARDS (SPACIOUS 2-COLUMN LAYOUT)
+    function renderDevices(filter = 'all') {
+      const grid = document.getElementById('device-grid');
+      const filtered = filter === 'all'
+        ? devicesData
+        : devicesData.filter(d => d.category === filter);
+
+      grid.innerHTML = filtered.map(device => `
+        <article onclick="openDeviceModal('${device.id}')"
+                 class="group bg-cream-100 hover:bg-navy-900 rounded-3xl p-8 sm:p-9 border border-navy-900/12 hover:border-navy-900 transition-all duration-300 shadow-sm hover:shadow-card-hover cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-lg bg-navy-900/8 group-hover:bg-navy-800 text-navy-800 group-hover:text-coral-400 font-mono text-[11px] font-semibold transition-colors">
+                ${device.tag}
+              </span>
+              <span class="w-9 h-9 rounded-full bg-cream-50 group-hover:bg-coral-500 text-navy-900 flex items-center justify-center text-sm font-bold transition-colors">
+                &nearr;
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-navy-900 group-hover:text-cream-50 transition-colors mb-3">
+              ${device.title}
+            </h3>
+            <p class="text-sm sm:text-base text-navy-700 group-hover:text-cream-200/80 leading-relaxed transition-colors">
+              ${device.summary}
+            </p>
+          </div>
+
+          <div class="pt-7 mt-7 border-t border-navy-900/10 group-hover:border-cream-100/10 flex items-center justify-between text-xs font-semibold">
+            <span class="text-navy-700 group-hover:text-cream-200/80">Principle • Subsystems • PM Checks</span>
+            <span class="text-coral-600 group-hover:text-coral-400">Open Clinical Guide &rarr;</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterDevices(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove('bg-cream-200', 'text-navy-800');
+          btn.classList.add('bg-navy-900', 'text-cream-100');
+        } else {
+          btn.classList.remove('bg-navy-900', 'text-cream-100');
+          btn.classList.add('bg-cream-200', 'text-navy-800');
+        }
+      });
+      renderDevices(category);
+    }
+
+    // DEVICE MODAL CONTROLS
+    function openDeviceModal(deviceId) {
+      const device = devicesData.find(d => d.id === deviceId);
+      if (!device) return;
+
+      document.getElementById('modal-device-tag').textContent = device.tag;
+      document.getElementById('modal-device-title').textContent = device.title;
+      document.getElementById('modal-device-principle').textContent = device.principle;
+
+      document.getElementById('modal-device-subsystems').innerHTML = device.subsystems.map(sub => `
+        <li class="p-3 rounded-xl bg-cream-100 border border-navy-900/10 font-medium text-xs sm:text-sm flex items-start gap-2">
+          <span class="text-coral-500 font-bold">&bull;</span>
+          <span>${sub}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modal-device-checks').innerHTML = device.checks.map((chk, idx) => `
+        <li class="flex items-start gap-2.5">
+          <span class="font-mono text-xs text-coral-400 font-bold mt-0.5">0${idx + 1}</span>
+          <span>${chk}</span>
+        </li>
+      `).join('');
+
+      const modal = document.getElementById('device-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDeviceModal() {
+      const modal = document.getElementById('device-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // RENDER CAREER ROLE DETAIL
+    function selectRole(roleKey) {
+      const role = rolesData[roleKey];
+      if (!role) return;
+
+      // Update active tab styling
+      document.querySelectorAll('.role-tab').forEach(tab => {
+        const isSelected = tab.dataset.role === roleKey;
+        const subSpan = tab.querySelector('span:first-child');
+        const arrowSpan = tab.querySelector('span:last-child');
+
+        if (isSelected) {
+          tab.className = 'role-tab w-full text-left p-4 rounded-2xl bg-navy-900 text-cream-100 border border-navy-900 shadow-sm transition-all cursor-pointer flex items-center justify-between';
+          subSpan.className = 'font-mono text-[11px] text-coral-400 block';
+          arrowSpan.className = 'text-coral-400 text-lg';
+        } else {
+          tab.className = 'role-tab w-full text-left p-4 rounded-2xl bg-cream-50 text-navy-900 border border-navy-900/15 hover:border-navy-900/40 transition-all cursor-pointer flex items-center justify-between';
+          subSpan.className = 'font-mono text-[11px] text-navy-600 block';
+          arrowSpan.className = 'text-navy-400 text-lg';
+        }
+      });
+
+      // Render panel content
+      const panel = document.getElementById('role-detail-panel');
+      panel.innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-lg bg-coral-100 text-coral-600 font-mono text-[11px] font-semibold mb-3">
+          ${role.badge}
+        </span>
+        <h3 class="font-display font-bold text-2xl sm:text-3xl text-navy-900 mb-3">${role.title}</h3>
+        <p class="text-sm sm:text-base text-navy-700 leading-relaxed mb-6">${role.summary}</p>
+
+        <div class="space-y-5">
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider text-navy-900 font-bold mb-2.5">What You Actually Do Day-to-Day</h4>
+            <ul class="space-y-2">
+              ${role.dayToDay.map(item => `
+                <li class="text-sm text-navy-800 flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-coral-500 mt-2 shrink-0"></span>
+                  <span>${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider text-navy-900 font-bold mb-2.5">Key Skills That Get You Hired</h4>
+            <div class="flex flex-wrap gap-2">
+              ${role.skills.map(skill => `
+                <span class="px-3 py-1.5 rounded-xl bg-cream-200 text-navy-900 text-xs font-semibold">${skill}</span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-navy-900/10 grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-cream-100 border border-navy-900/10">
+              <span class="font-mono text-[11px] text-navy-600 uppercase block mb-1">Typical Recruiters</span>
+              <p class="text-xs sm:text-sm font-semibold text-navy-900">${role.recruiters}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-navy-900 text-cream-100">
+              <span class="font-mono text-[11px] text-coral-400 uppercase block mb-1">Placement Interview Edge</span>
+              <p class="text-xs leading-relaxed text-cream-100/90">${role.interviewTip}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // RENDER & FILTER COMPANY DIRECTORY
+    function renderCompanies(query = '') {
+      const tbody = document.getElementById('company-table-body');
+      const q = query.toLowerCase().trim();
+
+      const filtered = companiesData.filter(c =>
+        c.name.toLowerCase().includes(q) ||
+        c.products.toLowerCase().includes(q) ||
+        c.roles.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="3" class="py-10 px-6 text-center text-cream-200/60 text-sm">
+              No matching MedTech organizations found. Try searching "ECG", "Imaging", or "Philips".
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(comp => `
+        <tr class="hover:bg-navy-800/70 transition-colors">
+          <td class="py-5 px-6 align-top">
+            <p class="font-display font-bold text-base text-cream-50">${comp.name}</p>
+            <span class="text-xs text-cream-200/60 block mt-1">${comp.origin}</span>
+          </td>
+          <td class="py-5 px-6 align-top text-cream-100/90 leading-relaxed">${comp.products}</td>
+          <td class="py-5 px-6 align-top">
+            <span class="inline-block px-3 py-1.5 rounded-lg bg-navy-950 text-coral-400 font-mono text-xs leading-relaxed">
+              ${comp.roles}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterCompanies() {
+      const query = document.getElementById('company-search').value;
+      renderCompanies(query);
+    }
+
+    // TOPIC MODAL & MOBILE MENU CONTROLS
+    function openTopicModal() {
+      const modal = document.getElementById('topic-modal');
+      document.getElementById('topic-success').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTopicModal() {
+      const modal = document.getElementById('topic-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleTopicSubmit(e) {
+      e.preventDefault();
+      const successBox = document.getElementById('topic-success');
+      successBox.classList.remove('hidden');
+      document.getElementById('topic-form').reset();
+      setTimeout(() => {
+        closeTopicModal();
+      }, 1800);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Close modals when clicking backdrop or pressing Escape
+    window.addEventListener('click', (e) => {
+      if (e.target.id === 'device-modal') closeDeviceModal();
+      if (e.target.id === 'topic-modal') closeTopicModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDeviceModal();
+        closeTopicModal();
+      }
+    });
+
+    // INITIALIZE PAGE CONTENT
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDevices('all');
+      selectRole('clinical_app');
+      renderCompanies('');
+    });
+  </script>
+</body>
+</html>
